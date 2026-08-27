@@ -2,18 +2,32 @@ services:
   - type: web
     name: spendsnap-api
     runtime: node
+    plan: free
+
     rootDir: server
-    buildCommand: npm install
+
+    buildCommand: npm ci
     startCommand: npm start
+
     healthCheckPath: /api/health
+
+    autoDeploy: true
+
     envVars:
       - key: NODE_VERSION
         value: 22.16.0
-      - key: NODE_ENV
-        value: production
+
       - key: BASE_CURRENCY
         value: BDT
+
+      - key: OCR_DEBUG
+        value: "false"
+
+      - key: NODE_ENV
+        value: production
+
       - key: MONGO_URI
         sync: false
+
       - key: CLIENT_URLS
         sync: false
