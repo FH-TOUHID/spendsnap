@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: spendsnap-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: NODE_ENV
+        value: production
+      - key: BASE_CURRENCY
+        value: BDT
+      - key: MONGO_URI
+        sync: false
+      - key: CLIENT_URLS
+        sync: false
